@@ -1,0 +1,62 @@
+accessibility: Private
+authenticatedContextRequired: true
+comment: 'Reads a page of the rows of a Dataverse table by its Web API (/api/data/v9.2/<entity set>) on its instance, with the formatted values of its choices and lookups; nextLink: the next page, on the same instance only. (Delegated token of the instance, permission user_impersonation)'
+↓inputVars [steps.InputVariablesStep-1799930000601]: 
+  comment: Exposes request inputs in XML for debugging and source mapping.
+↓ExecuteDataverseListRows [steps.SimpleStep-1799930000602]: 
+  expression: |
+    'include("js/sharepoint_graph_common.js");
+    include("js/powerapps_reads.js");
+    
+    var graphOperation = "dataverse_list_rows";
+    var requiredPermission = "Dataverse user_impersonation";
+    var tokenMode = "delegated";
+    response = null;
+    try {
+    	var token = gs_require("accessToken", accessToken);
+    	var data = pa_dataverseRows(token, instanceUrl, entitySet, select, pageSize, skipToken);
+    	response = gs_responseOk(graphOperation, tokenMode, requiredPermission, data);
+    } catch (e) {
+    	response = gs_responseError(graphOperation, tokenMode, requiredPermission, e);
+    }
+    json = gs_toBoolean(jsonOutput, false) ? JSON.stringify(response) : null;'
+↓response [steps.JsonToXmlStep-1799930000603]: 
+  comment: Converts the JS response object into XML output.
+  jsonObject: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: JS
+        - →→: response
+  key: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: PLAIN
+        - →→: response
+↓json [steps.ElementStep-1799930000604]: 
+  comment: The answer as a JSON text, names and types kept exactly, when jsonOutput is true; else empty.
+  expression: json
+  nodeName: json
+↓instanceUrl [variables.RequestableVariable-1799930000611]: 
+  comment: 'Address of the instance (https://<org>.crm.dynamics.com).'
+  required: true
+↓entitySet [variables.RequestableVariable-1799930000612]: 
+  comment: 'Name of the entity set of the table.'
+  required: true
+↓select [variables.RequestableVariable-1799930000613]: 
+  comment: 'Logical names of the columns read, comma separated (all when empty).'
+↓pageSize [variables.RequestableVariable-1799930000614]: 
+  comment: 'Rows of the page (1 to 5000, default 200).'
+  value: 200
+↓skipToken [variables.RequestableVariable-1799930000615]: 
+  comment: 'The skip token of the next page (from the nextLink of the page before).'
+↓accessToken [variables.RequestableVariable-1799930000616]: 
+  comment: Delegated bearer token of the user for the API read (never logged).
+  description: Delegated access token
+  required: true
+  visibility: '-1'
+↓jsonOutput [variables.RequestableVariable-1799930000617]: 
+  comment: true adds the answer as a JSON text (element json), its names and types kept exactly.
+  description: Answer as a JSON text
+  value: false

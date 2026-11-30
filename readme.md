@@ -155,6 +155,15 @@ When `onPrem.http.authenticationType` is `NTLM` (or `Basic`/`BasicPreemptive`), 
   type with its field links and the formatting of the form (`ClientFormCustomFormatter`: header, footer, body sections);
   the validation of the list; its Power Apps form (`PowerAppFormProperties` of the root folder: the app id). Formulas and
   JSON come back as text, never evaluated; a read refused leaves its part empty and is named in `problems`.
+- `PowerAppsListEnvironments`, `PowerAppsListApps`, `PowerAppsGetApp` and `PowerAppsDownloadPackage` read Power Apps with a
+  delegated token of the user (audience `https://service.powerapps.com/`, permission `User` of the API PowerApps Service):
+  the environments of the user, the apps of an environment the user may open (canvas apps and forms of SharePoint lists),
+  one app (the names of its connections and data sources, never their secrets; by its name alone when no environment is
+  given, as the Power Apps form of a SharePoint list knows it, its environment answered) and its package (`.msapp`), downloaded from
+  the Azure blob storage address the app gives (https, without the token) into a folder of its own under
+  `<java.io.tmpdir>/c8o-file-transfer`; that address is never answered. `WorkbookTableRows` reads a page of the rows of a
+  table of an Excel workbook through Graph (`Files.Read.All`), `DataverseListRows` a page of the rows of a Dataverse table
+  by its Web API on its instance (a token of the instance, `user_impersonation`), the next page on the same instance only.
 - `DownloadDriveItem` downloads a document of a library the same way through Graph (the delegated Graph token), and
   `ListGetItems` with `expandDriveItem=true` gives the drive item of each item of a library (id, name, size, folder,
   driveId, path).

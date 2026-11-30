@@ -1,0 +1,49 @@
+accessibility: Private
+authenticatedContextRequired: true
+comment: 'Lists the Power Apps environments of the user (Business Application Platform API): their name, display name, whether it is the default one and the address of their Dataverse instance. (Delegated token of the API PowerApps Service, permission User)'
+↓inputVars [steps.InputVariablesStep-1799930000101]: 
+  comment: Exposes request inputs in XML for debugging and source mapping.
+↓ExecutePowerAppsListEnvironments [steps.SimpleStep-1799930000102]: 
+  expression: |
+    'include("js/sharepoint_graph_common.js");
+    include("js/powerapps_reads.js");
+    
+    var graphOperation = "powerapps_list_environments";
+    var requiredPermission = "PowerApps Service User";
+    var tokenMode = "delegated";
+    response = null;
+    try {
+    	var token = gs_require("accessToken", accessToken);
+    	var data = { value: pa_listEnvironments(token) };
+    	response = gs_responseOk(graphOperation, tokenMode, requiredPermission, data);
+    } catch (e) {
+    	response = gs_responseError(graphOperation, tokenMode, requiredPermission, e);
+    }
+    json = gs_toBoolean(jsonOutput, false) ? JSON.stringify(response) : null;'
+↓response [steps.JsonToXmlStep-1799930000103]: 
+  comment: Converts the JS response object into XML output.
+  jsonObject: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: JS
+        - →→: response
+  key: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: PLAIN
+        - →→: response
+↓json [steps.ElementStep-1799930000104]: 
+  comment: The answer as a JSON text, names and types kept exactly, when jsonOutput is true; else empty.
+  expression: json
+  nodeName: json
+↓accessToken [variables.RequestableVariable-1799930000111]: 
+  comment: Delegated bearer token of the user for the API read (never logged).
+  description: Delegated access token
+  required: true
+  visibility: '-1'
+↓jsonOutput [variables.RequestableVariable-1799930000112]: 
+  comment: true adds the answer as a JSON text (element json), its names and types kept exactly.
+  description: Answer as a JSON text
+  value: false

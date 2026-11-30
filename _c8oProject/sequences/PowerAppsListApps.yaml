@@ -1,0 +1,55 @@
+accessibility: Private
+authenticatedContextRequired: true
+comment: 'Lists the apps of a Power Apps environment the user may open (canvas apps and forms of SharePoint lists): name, display name, type, last change, owner, and for a form its site and list. (Delegated token of the API PowerApps Service, permission User)'
+↓inputVars [steps.InputVariablesStep-1799930000201]: 
+  comment: Exposes request inputs in XML for debugging and source mapping.
+↓ExecutePowerAppsListApps [steps.SimpleStep-1799930000202]: 
+  expression: |
+    'include("js/sharepoint_graph_common.js");
+    include("js/powerapps_reads.js");
+    
+    var graphOperation = "powerapps_list_apps";
+    var requiredPermission = "PowerApps Service User";
+    var tokenMode = "delegated";
+    response = null;
+    try {
+    	var token = gs_require("accessToken", accessToken);
+    	var data = { value: pa_listApps(token, environment, maxPages) };
+    	response = gs_responseOk(graphOperation, tokenMode, requiredPermission, data);
+    } catch (e) {
+    	response = gs_responseError(graphOperation, tokenMode, requiredPermission, e);
+    }
+    json = gs_toBoolean(jsonOutput, false) ? JSON.stringify(response) : null;'
+↓response [steps.JsonToXmlStep-1799930000203]: 
+  comment: Converts the JS response object into XML output.
+  jsonObject: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: JS
+        - →→: response
+  key: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+      - SmartType: 
+        - ↑mode: PLAIN
+        - →→: response
+↓json [steps.ElementStep-1799930000204]: 
+  comment: The answer as a JSON text, names and types kept exactly, when jsonOutput is true; else empty.
+  expression: json
+  nodeName: json
+↓environment [variables.RequestableVariable-1799930000211]: 
+  comment: 'Name of the environment (Default-<tenant id>, or its id).'
+  required: true
+↓maxPages [variables.RequestableVariable-1799930000212]: 
+  comment: 'Pages of 250 apps read at most (1 to 10, default 4).'
+  value: 4
+↓accessToken [variables.RequestableVariable-1799930000213]: 
+  comment: Delegated bearer token of the user for the API read (never logged).
+  description: Delegated access token
+  required: true
+  visibility: '-1'
+↓jsonOutput [variables.RequestableVariable-1799930000214]: 
+  comment: true adds the answer as a JSON text (element json), its names and types kept exactly.
+  description: Answer as a JSON text
+  value: false

@@ -15,6 +15,7 @@
   ↓CreateGraphSubscription [sequences.GenericSequence]: 🗏 sequences/CreateGraphSubscription.yaml
   ↓CreateListItem [sequences.GenericSequence]: 🗏 sequences/CreateListItem.yaml
   ↓CreateShareLink [sequences.GenericSequence]: 🗏 sequences/CreateShareLink.yaml
+  ↓DataverseListRows [sequences.GenericSequence]: 🗏 sequences/DataverseListRows.yaml
   ↓DeleteGraphSubscription [sequences.GenericSequence]: 🗏 sequences/DeleteGraphSubscription.yaml
   ↓DeleteItem [sequences.GenericSequence]: 🗏 sequences/DeleteItem.yaml
   ↓DeleteItemPermission [sequences.GenericSequence]: 🗏 sequences/DeleteItemPermission.yaml
@@ -43,6 +44,10 @@
   ↓ListSiteDrives [sequences.GenericSequence]: 🗏 sequences/ListSiteDrives.yaml
   ↓ListSiteLists [sequences.GenericSequence]: 🗏 sequences/ListSiteLists.yaml
   ↓MoveItem [sequences.GenericSequence]: 🗏 sequences/MoveItem.yaml
+  ↓PowerAppsDownloadPackage [sequences.GenericSequence]: 🗏 sequences/PowerAppsDownloadPackage.yaml
+  ↓PowerAppsGetApp [sequences.GenericSequence]: 🗏 sequences/PowerAppsGetApp.yaml
+  ↓PowerAppsListApps [sequences.GenericSequence]: 🗏 sequences/PowerAppsListApps.yaml
+  ↓PowerAppsListEnvironments [sequences.GenericSequence]: 🗏 sequences/PowerAppsListEnvironments.yaml
   ↓ResolveLibrary [sequences.GenericSequence]: 🗏 sequences/ResolveLibrary.yaml
   ↓ResolveList [sequences.GenericSequence]: 🗏 sequences/ResolveList.yaml
   ↓ResolveSite [sequences.GenericSequence]: 🗏 sequences/ResolveSite.yaml
@@ -52,3 +57,4 @@
   ↓UpdateListItem [sequences.GenericSequence]: 🗏 sequences/UpdateListItem.yaml
   ↓UploadItemContent [sequences.GenericSequence]: 🗏 sequences/UploadItemContent.yaml
   ↓UploadItemLargeContent [sequences.GenericSequence]: 🗏 sequences/UploadItemLargeContent.yaml
+  ↓WorkbookTableRows [sequences.GenericSequence]: 🗏 sequences/WorkbookTableRows.yaml
