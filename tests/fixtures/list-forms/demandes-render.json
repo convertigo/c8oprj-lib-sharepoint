@@ -1,0 +1,174 @@
+{
+ "ClientForms": {
+  "New": {
+   "Élément": [
+    {
+     "InternalName": "Title",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemStatut",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemDateOuverture",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemEcheance",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCout",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUtilisateurs",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCode",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUrgent",
+     "Hidden": false
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemInterne",
+     "Hidden": true
+    }
+   ]
+  },
+  "Edit": {
+   "Élément": [
+    {
+     "InternalName": "Title",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemStatut",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemDateOuverture",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemEcheance",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCout",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUtilisateurs",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCode",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUrgent",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemResolution",
+     "Hidden": false,
+     "ClientValidationFormula": "=if([$DemStatut] == 'Résolu' || [$DemStatut] == 'Fermé', 'true', 'false')"
+    },
+    {
+     "InternalName": "DemNiveau",
+     "Hidden": false
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemInterne",
+     "Hidden": true
+    }
+   ]
+  },
+  "Display": {
+   "Élément": [
+    {
+     "InternalName": "Title",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemStatut",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemDateOuverture",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemEcheance",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCout",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUtilisateurs",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemCode",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemUrgent",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemResolution",
+     "Hidden": false,
+     "ClientValidationFormula": "=if([$DemStatut] == 'Résolu' || [$DemStatut] == 'Fermé', 'true', 'false')"
+    },
+    {
+     "InternalName": "DemNiveau",
+     "Hidden": false
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false
+    },
+    {
+     "InternalName": "DemInterne",
+     "Hidden": true
+    }
+   ]
+  }
+ },
+ "ClientFormCustomFormatter": {
+  "0x0100A1B2C3D4E5F60718293A4B5C6D7E8F90": "{\"headerJSONFormatter\": {\"elmType\": \"div\", \"attributes\": {\"class\": \"ms-borderColor-neutralTertiary\"}, \"style\": {\"width\": \"99%\", \"border-bottom-width\": \"1px\", \"border-style\": \"solid\"}, \"children\": [{\"elmType\": \"div\", \"attributes\": {\"iconName\": \"Headset\", \"class\": \"ms-fontSize-42 ms-fontColor-themePrimary\"}}, {\"elmType\": \"div\", \"attributes\": {\"class\": \"ms-fontColor-neutralSecondary ms-fontWeight-bold ms-fontSize-24\"}, \"children\": [{\"elmType\": \"div\", \"txtContent\": \"='Demande : ' + [$Title]\"}]}]}, \"footerJSONFormatter\": {\"elmType\": \"div\", \"style\": {\"padding\": \"8px\"}, \"children\": [{\"elmType\": \"span\", \"txtContent\": \"Support Contoso : \"}, {\"elmType\": \"a\", \"attributes\": {\"href\": \"mailto:support@contoso.example\"}, \"txtContent\": \"support@contoso.example\"}, {\"elmType\": \"a\", \"attributes\": {\"href\": \"https://contoso.sharepoint.com/sites/support\"}, \"txtContent\": \" (site)\"}]}, \"bodyJSONFormatter\": \"{\\\"sections\\\":[{\\\"displayname\\\":\\\"Demande\\\",\\\"fields\\\":[\\\"Objet\\\",\\\"Statut\\\",\\\"Date d'ouverture\\\",\\\"Échéance\\\"]},{\\\"displayname\\\":\\\"Coût\\\",\\\"fields\\\":[\\\"Coût estimé\\\",\\\"Utilisateurs impactés\\\"]}],\\\"fieldsettings\\\":[{\\\"name\\\":\\\"DemCode\\\",\\\"readonly\\\":true}]}\"}"
+ },
+ "ContentTypeIdToNameMap": {
+  "0x0100A1B2C3D4E5F60718293A4B5C6D7E8F90": "Élément"
+ },
+ "EnableAttachments": true,
+ "FormRenderModes": {
+  "0x0100A1B2C3D4E5F60718293A4B5C6D7E8F90": {
+   "New": {
+    "RenderType": 3
+   },
+   "Edit": {
+    "RenderType": 3
+   },
+   "Display": {
+    "RenderType": 3
+   }
+  }
+ }
+}

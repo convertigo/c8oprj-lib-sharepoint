@@ -1,0 +1,105 @@
+{
+ "value": [
+  {
+   "FieldLinks": [
+    {
+     "Hidden": false,
+     "Name": "ContentType",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "Title",
+     "Required": true
+    },
+    {
+     "Hidden": false,
+     "Name": "FcCategorie",
+     "Required": true
+    },
+    {
+     "Hidden": false,
+     "Name": "FcStatut",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcDateOuverture",
+     "Required": true
+    },
+    {
+     "Hidden": false,
+     "Name": "FcEcheance",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcCout",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcUtilisateurs",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcUrgent",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcCode",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcResolution",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FcDateResolution",
+     "Required": false
+    }
+   ],
+   "ClientFormCustomFormatter": "{\"headerJSONFormatter\":{\"elmType\":\"div\",\"attributes\":{\"class\":\"ms-borderColor-neutralTertiary\"},\"style\":{\"width\":\"99%\",\"border-top-width\":\"0px\",\"border-bottom-width\":\"1px\",\"border-left-width\":\"0px\",\"border-right-width\":\"0px\",\"border-style\":\"solid\",\"margin-bottom\":\"16px\"},\"children\":[{\"elmType\":\"div\",\"style\":{\"display\":\"flex\",\"box-sizing\":\"border-box\",\"align-items\":\"center\"},\"children\":[{\"elmType\":\"div\",\"attributes\":{\"iconName\":\"Headset\",\"class\":\"ms-fontSize-42 ms-fontWeight-regular ms-fontColor-themePrimary\",\"title\":\"Demande\"},\"style\":{\"flex\":\"none\",\"padding\":\"0px\",\"padding-left\":\"0px\",\"height\":\"36px\"}}]},{\"elmType\":\"div\",\"attributes\":{\"class\":\"ms-fontColor-neutralSecondary ms-fontWeight-bold ms-fontSize-24\"},\"style\":{\"box-sizing\":\"border-box\",\"width\":\"100%\",\"text-align\":\"left\",\"padding\":\"21px 12px\",\"overflow\":\"hidden\"},\"children\":[{\"elmType\":\"div\",\"txtContent\":\"='Demande : ' + [$Title]\"}]}]},\"footerJSONFormatter\":{\"elmType\":\"div\",\"style\":{\"width\":\"100%\",\"text-align\":\"left\",\"overflow\":\"hidden\",\"border-top-width\":\"1px\",\"border-top-style\":\"solid\",\"padding-top\":\"8px\"},\"attributes\":{\"class\":\"ms-borderColor-neutralTertiary\"},\"children\":[{\"elmType\":\"span\",\"txtContent\":\"Support Contoso : \"},{\"elmType\":\"a\",\"attributes\":{\"href\":\"mailto:support@contoso.example\"},\"txtContent\":\"support@contoso.example\"},{\"elmType\":\"span\",\"txtContent\":\" · \"},{\"elmType\":\"a\",\"attributes\":{\"href\":\"https://contoso.sharepoint.com/sites/support\",\"target\":\"_blank\"},\"txtContent\":\"site du support\"}]},\"bodyJSONFormatter\":{\"sections\":[{\"displayname\":\"Demande\",\"fields\":[\"Objet\",\"Catégorie\",\"Statut\",\"Date d'ouverture\",\"Échéance\"]},{\"displayname\":\"Coût\",\"fields\":[\"Coût estimé\",\"Utilisateurs impactés\",\"Urgent\"]},{\"displayname\":\"Suivi\",\"fields\":[\"Code\",\"Notes de résolution\",\"Date de résolution\"]}],\"fieldsettings\":[{\"name\":\"FcCode\",\"readonly\":true}]}}",
+   "Hidden": false,
+   "Name": "Élément",
+   "StringId": "0x0100E87E1BF1CE6AF642BD9D9C369B26C06A"
+  },
+  {
+   "FieldLinks": [
+    {
+     "Hidden": false,
+     "Name": "ContentType",
+     "Required": false
+    },
+    {
+     "Hidden": true,
+     "Name": "Title",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FileLeafRef",
+     "Required": true
+    },
+    {
+     "Hidden": false,
+     "Name": "ItemChildCount",
+     "Required": false
+    },
+    {
+     "Hidden": false,
+     "Name": "FolderChildCount",
+     "Required": false
+    }
+   ],
+   "ClientFormCustomFormatter": "",
+   "Hidden": false,
+   "Name": "Dossier",
+   "StringId": "0x012000D7520157D2E01A489E03D37801433883"
+  }
+ ]
+}

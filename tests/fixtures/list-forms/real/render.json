@@ -1,0 +1,194 @@
+{
+ "ClientForms": {
+  "New": {
+   "Élément": [
+    {
+     "InternalName": "Title",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcCategorie",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcStatut",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcDateOuverture",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcEcheance",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcCout",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcUtilisateurs",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcUrgent",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": "=if([$FcCout] > 1000, 'true', 'false')"
+    },
+    {
+     "InternalName": "FcCode",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcResolution",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": "=if([$FcStatut] == 'Résolu' || [$FcStatut] == 'Fermé', 'true', 'false')"
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    }
+   ],
+   "Dossier": [
+    {
+     "InternalName": "Title",
+     "Hidden": true
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    }
+   ]
+  },
+  "Edit": {
+   "Élément": [
+    {
+     "InternalName": "Title",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcCategorie",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcStatut",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcDateOuverture",
+     "Hidden": false,
+     "Required": true,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcEcheance",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcCout",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcUtilisateurs",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcUrgent",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": "=if([$FcCout] > 1000, 'true', 'false')"
+    },
+    {
+     "InternalName": "FcCode",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    },
+    {
+     "InternalName": "FcResolution",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": "=if([$FcStatut] == 'Résolu' || [$FcStatut] == 'Fermé', 'true', 'false')"
+    },
+    {
+     "InternalName": "FcDateResolution",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": "=if([$FcStatut] == 'Résolu', 'true', 'false')"
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    }
+   ],
+   "Dossier": [
+    {
+     "InternalName": "Title",
+     "Hidden": true
+    },
+    {
+     "InternalName": "Attachments",
+     "Hidden": false,
+     "Required": false,
+     "ClientValidationFormula": null
+    }
+   ]
+  }
+ },
+ "ContentTypeIdToNameMap": {
+  "0x0100E87E1BF1CE6AF642BD9D9C369B26C06A": "Élément"
+ },
+ "ClientFormCustomFormatter": {
+  "0x0100E87E1BF1CE6AF642BD9D9C369B26C06A": "{\"headerJSONFormatter\":{\"elmType\":\"div\",\"attributes\":{\"class\":\"ms-borderColor-neutralTertiary\"},\"style\":{\"width\":\"99%\",\"border-top-width\":\"0px\",\"border-bottom-width\":\"1px\",\"border-left-width\":\"0px\",\"border-right-width\":\"0px\",\"border-style\":\"solid\",\"margin-bottom\":\"16px\"},\"children\":[{\"elmType\":\"div\",\"style\":{\"display\":\"flex\",\"box-sizing\":\"border-box\",\"align-items\":\"center\"},\"children\":[{\"elmType\":\"div\",\"attributes\":{\"iconName\":\"Headset\",\"class\":\"ms-fontSize-42 ms-fontWeight-regular ms-fontColor-themePrimary\",\"title\":\"Demande\"},\"style\":{\"flex\":\"none\",\"padding\":\"0px\",\"padding-left\":\"0px\",\"height\":\"36px\"}}]},{\"elmType\":\"div\",\"attributes\":{\"class\":\"ms-fontColor-neutralSecondary ms-fontWeight-bold ms-fontSize-24\"},\"style\":{\"box-sizing\":\"border-box\",\"width\":\"100%\",\"text-align\":\"left\",\"padding\":\"21px 12px\",\"overflow\":\"hidden\"},\"children\":[{\"elmType\":\"div\",\"txtContent\":\"='Demande : ' + [$Title]\"}]}]},\"footerJSONFormatter\":{\"elmType\":\"div\",\"style\":{\"width\":\"100%\",\"text-align\":\"left\",\"overflow\":\"hidden\",\"border-top-width\":\"1px\",\"border-top-style\":\"solid\",\"padding-top\":\"8px\"},\"attributes\":{\"class\":\"ms-borderColor-neutralTertiary\"},\"children\":[{\"elmType\":\"span\",\"txtContent\":\"Support Contoso : \"},{\"elmType\":\"a\",\"attributes\":{\"href\":\"mailto:support@contoso.example\"},\"txtContent\":\"support@contoso.example\"},{\"elmType\":\"span\",\"txtContent\":\" · \"},{\"elmType\":\"a\",\"attributes\":{\"href\":\"https://contoso.sharepoint.com/sites/support\",\"target\":\"_blank\"},\"txtContent\":\"site du support\"}]},\"bodyJSONFormatter\":{\"sections\":[{\"displayname\":\"Demande\",\"fields\":[\"Objet\",\"Catégorie\",\"Statut\",\"Date d'ouverture\",\"Échéance\"]},{\"displayname\":\"Coût\",\"fields\":[\"Coût estimé\",\"Utilisateurs impactés\",\"Urgent\"]},{\"displayname\":\"Suivi\",\"fields\":[\"Code\",\"Notes de résolution\",\"Date de résolution\"]}],\"fieldsettings\":[{\"name\":\"FcCode\",\"readonly\":true}]}}"
+ },
+ "EnableAttachments": "true",
+ "FormRenderModes": {
+  "Élément": {
+   "New": {
+    "RenderType": 2
+   },
+   "Edit": {
+    "RenderType": 2
+   },
+   "Display": {
+    "RenderType": 2
+   }
+  }
+ }
+}

@@ -32,6 +32,7 @@
   ↓ListSiteNews [sequences.GenericSequence]: 🗏 sequences/ListSiteNews.yaml
   ↓InviteItemRecipients [sequences.GenericSequence]: 🗏 sequences/InviteItemRecipients.yaml
   ↓ListGetColumns [sequences.GenericSequence]: 🗏 sequences/ListGetColumns.yaml
+  ↓ListGetFormSettings [sequences.GenericSequence]: 🗏 sequences/ListGetFormSettings.yaml
   ↓ListGetItems [sequences.GenericSequence]: 🗏 sequences/ListGetItems.yaml
   ↓ListGetItemsDelta [sequences.GenericSequence]: 🗏 sequences/ListGetItemsDelta.yaml
   ↓ListItemAttachments [sequences.GenericSequence]: 🗏 sequences/ListItemAttachments.yaml

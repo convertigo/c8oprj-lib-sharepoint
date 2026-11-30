@@ -1,0 +1,85 @@
+{
+ "value": [
+  {
+   "StringId": "0x0120000BDB3D1A4E1F4B4F9C7A1B2C3D4E5F60",
+   "Name": "Dossier",
+   "Hidden": false,
+   "ClientFormCustomFormatter": null,
+   "FieldLinks": []
+  },
+  {
+   "StringId": "0x0100A1B2C3D4E5F60718293A4B5C6D7E8F90",
+   "Name": "Élément",
+   "Hidden": false,
+   "ClientFormCustomFormatter": "{\"headerJSONFormatter\": {\"elmType\": \"div\", \"attributes\": {\"class\": \"ms-borderColor-neutralTertiary\"}, \"style\": {\"width\": \"99%\", \"border-bottom-width\": \"1px\", \"border-style\": \"solid\"}, \"children\": [{\"elmType\": \"div\", \"attributes\": {\"iconName\": \"Headset\", \"class\": \"ms-fontSize-42 ms-fontColor-themePrimary\"}}, {\"elmType\": \"div\", \"attributes\": {\"class\": \"ms-fontColor-neutralSecondary ms-fontWeight-bold ms-fontSize-24\"}, \"children\": [{\"elmType\": \"div\", \"txtContent\": \"='Demande : ' + [$Title]\"}]}]}, \"footerJSONFormatter\": {\"elmType\": \"div\", \"style\": {\"padding\": \"8px\"}, \"children\": [{\"elmType\": \"span\", \"txtContent\": \"Support Contoso : \"}, {\"elmType\": \"a\", \"attributes\": {\"href\": \"mailto:support@contoso.example\"}, \"txtContent\": \"support@contoso.example\"}, {\"elmType\": \"a\", \"attributes\": {\"href\": \"https://contoso.sharepoint.com/sites/support\"}, \"txtContent\": \" (site)\"}]}, \"bodyJSONFormatter\": \"{\\\"sections\\\":[{\\\"displayname\\\":\\\"Demande\\\",\\\"fields\\\":[\\\"Objet\\\",\\\"Statut\\\",\\\"Date d'ouverture\\\",\\\"Échéance\\\"]},{\\\"displayname\\\":\\\"Coût\\\",\\\"fields\\\":[\\\"Coût estimé\\\",\\\"Utilisateurs impactés\\\"]}],\\\"fieldsettings\\\":[{\\\"name\\\":\\\"DemCode\\\",\\\"readonly\\\":true}]}\"}",
+   "FieldLinks": [
+    {
+     "Name": "ContentType",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "Title",
+     "Hidden": false,
+     "Required": true
+    },
+    {
+     "Name": "DemStatut",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemDateOuverture",
+     "Hidden": false,
+     "Required": true
+    },
+    {
+     "Name": "DemEcheance",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemCout",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemUtilisateurs",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemCode",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemUrgent",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemResolution",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemNiveau",
+     "Hidden": false,
+     "Required": false
+    },
+    {
+     "Name": "DemInterne",
+     "Hidden": true,
+     "Required": false
+    }
+   ]
+  },
+  {
+   "StringId": "0x0100FFFF",
+   "Name": "Ancien",
+   "Hidden": true,
+   "FieldLinks": []
+  }
+ ]
+}

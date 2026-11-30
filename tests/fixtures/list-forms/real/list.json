@@ -1,0 +1,6 @@
+{
+ "EnableAttachments": true,
+ "Title": "Formulaire C8Oforms",
+ "ValidationFormula": "=OU(ESTVIDE([Date de résolution]);[Date de résolution]>=[Date d'ouverture])",
+ "ValidationMessage": "La date de résolution suit la date d'ouverture."
+}

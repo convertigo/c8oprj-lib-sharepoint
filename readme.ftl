@@ -259,6 +259,13 @@ When `onPrem.http.authenticationType` is `NTLM` (or `Basic`/`BasicPreemptive`), 
   attachments of a list item (Graph does not give them), and any file of the site by its server relative path
   (attachments, images of Image columns). `DownloadFile` writes the file to a folder of its own under
   `<java.io.tmpdir>/c8o-file-transfer` (50 MB at most by default) and answers its path: the caller deletes it once used.
+- `ListGetFormSettings` reads the settings of the form of a list the same way (SharePoint REST, the token of the host,
+  `AllSites.Read`; Graph gives almost none of them): the fields of the New, Edit and Display forms in their order
+  (`RenderListDataAsStream`, RenderOptions 64), each field's required flag, default value or formula, validation formula and
+  message, the condition of the modern form to show it (`ClientValidationFormula`), bounds and form flags; the default content
+  type with its field links and the formatting of the form (`ClientFormCustomFormatter`: header, footer, body sections);
+  the validation of the list; its Power Apps form (`PowerAppFormProperties` of the root folder: the app id). Formulas and
+  JSON come back as text, never evaluated; a read refused leaves its part empty and is named in `problems`.
 - `DownloadDriveItem` downloads a document of a library the same way through Graph (the delegated Graph token), and
   `ListGetItems` with `expandDriveItem=true` gives the drive item of each item of a library (id, name, size, folder,
   driveId, path).

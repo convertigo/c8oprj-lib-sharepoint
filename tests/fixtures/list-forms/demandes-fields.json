@@ -1,0 +1,141 @@
+{
+ "value": [
+  {
+   "InternalName": "Title",
+   "Title": "Objet",
+   "TypeAsString": "Text",
+   "Required": true,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": null,
+   "ValidationFormula": null,
+   "ValidationMessage": null,
+   "ClientValidationFormula": null,
+   "EnforceUniqueValues": false,
+   "MaxLength": 255,
+   "SchemaXml": "<Field Type=\"Text\" Name=\"Title\" DisplayName=\"Objet\" Required=\"TRUE\" />"
+  },
+  {
+   "InternalName": "DemStatut",
+   "Title": "Statut",
+   "TypeAsString": "Choice",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": "Nouveau",
+   "ValidationFormula": null,
+   "ClientValidationFormula": "",
+   "EnforceUniqueValues": false,
+   "SchemaXml": "<Field Type=\"Choice\" Name=\"DemStatut\" DisplayName=\"Statut\"><Default>Nouveau</Default><CHOICES><CHOICE>Nouveau</CHOICE><CHOICE>R&#233;solu</CHOICE></CHOICES></Field>"
+  },
+  {
+   "InternalName": "DemResolution",
+   "Title": "Notes de résolution",
+   "TypeAsString": "Note",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": null,
+   "ClientValidationFormula": "=if([$DemStatut] == 'Résolu' || [$DemStatut] == 'Fermé', 'true', 'false')",
+   "ClientValidationMessage": "",
+   "SchemaXml": "<Field Type=\"Note\" Name=\"DemResolution\" ShowInNewForm=\"FALSE\" />"
+  },
+  {
+   "InternalName": "DemDateOuverture",
+   "Title": "Date d'ouverture",
+   "TypeAsString": "DateTime",
+   "Required": true,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": "[today]",
+   "DefaultFormula": null,
+   "SchemaXml": "<Field Type=\"DateTime\" Name=\"DemDateOuverture\" Format=\"DateOnly\"><Default>[today]</Default></Field>"
+  },
+  {
+   "InternalName": "DemEcheance",
+   "Title": "Échéance",
+   "TypeAsString": "DateTime",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": null,
+   "SchemaXml": "<Field Type=\"DateTime\" Name=\"DemEcheance\"><DefaultFormula>=[Today]+7</DefaultFormula></Field>"
+  },
+  {
+   "InternalName": "DemCout",
+   "Title": "Coût estimé",
+   "TypeAsString": "Currency",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": null,
+   "ValidationFormula": "=[Coût estimé]>=0",
+   "ValidationMessage": "Le coût ne peut pas être négatif.",
+   "MinimumValue": -1.7976931348623157e+308,
+   "MaximumValue": 1.7976931348623157e+308,
+   "SchemaXml": "<Field Type=\"Currency\" Name=\"DemCout\"><Validation Message=\"Le co&#251;t ne peut pas &#234;tre n&#233;gatif.\">=[Co&#251;t estim&#233;]&gt;=0</Validation></Field>"
+  },
+  {
+   "InternalName": "DemUtilisateurs",
+   "Title": "Utilisateurs impactés",
+   "TypeAsString": "Number",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "MinimumValue": 0,
+   "MaximumValue": 10000,
+   "SchemaXml": "<Field Type=\"Number\" Name=\"DemUtilisateurs\" Min=\"0\" Max=\"10000\" />"
+  },
+  {
+   "InternalName": "DemCode",
+   "Title": "Code",
+   "TypeAsString": "Text",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "ValidationFormula": null,
+   "MaxLength": 11,
+   "EnforceUniqueValues": true,
+   "SchemaXml": "<Field Type=\"Text\" Name=\"DemCode\" MaxLength=\"11\" EnforceUniqueValues=\"TRUE\"><Validation Message=\"11 caract&#232;res\">=OR(ISBLANK([Code]),LEN([Code])=11)</Validation></Field>"
+  },
+  {
+   "InternalName": "DemUrgent",
+   "Title": "Urgent",
+   "TypeAsString": "Boolean",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "DefaultValue": "0",
+   "SchemaXml": "<Field Type=\"Boolean\" Name=\"DemUrgent\"><Default>0</Default></Field>"
+  },
+  {
+   "InternalName": "DemNiveau",
+   "Title": "Niveau de service",
+   "TypeAsString": "Calculated",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": true,
+   "SchemaXml": "<Field Type=\"Calculated\" Name=\"DemNiveau\" ReadOnly=\"TRUE\" />"
+  },
+  {
+   "InternalName": "_ModerationStatus",
+   "Title": "Approval Status",
+   "TypeAsString": "ModStat",
+   "Hidden": true
+  },
+  {
+   "InternalName": "Attachments",
+   "Title": "Pièces jointes",
+   "TypeAsString": "Attachments",
+   "Required": false,
+   "Hidden": false,
+   "ReadOnlyField": false,
+   "SchemaXml": "<Field Type=\"Attachments\" Name=\"Attachments\" />"
+  },
+  {
+   "InternalName": "Bad Name",
+   "Title": "x",
+   "Hidden": false
+  }
+ ]
+}
