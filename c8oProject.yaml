@@ -7,7 +7,7 @@
   contextTimeout: 59
   corsOrigin: =Origin
   httpSessionTimeout: 60
-  version: 8.0.1.1
+  version: 8.0.1.2
   ↓void [connectors.SqlConnector]: 🗏 connectors/void.yaml
   ↓BuildGraphFlatJar [sequences.GenericSequence]: 🗏 sequences/BuildGraphFlatJar.yaml
   ↓CopyItem [sequences.GenericSequence]: 🗏 sequences/CopyItem.yaml
